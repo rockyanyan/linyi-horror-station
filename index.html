@@ -4,25 +4,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#c62f26">
-  <meta name="description" content="邻驿智慧社区驿站 —— 查件、取件、社区团购一站式服务">
-  <title>邻驿 · 智慧社区驿站</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b0910">
+  <meta name="description" content="六夜。一个天生阴体的人，六个夜里遇到的事。">
+  <title>六夜</title>
+  <link rel="stylesheet" href="hub.css">
 </head>
 
 <body>
-  <div id="app">
-    <div id="top"></div>
-    <main id="view"></main>
-    <nav id="tabbar"></nav>
-  </div>
+  <div id="noise"></div>
 
-  <div id="mask" class="mask"><div class="sheet" id="sheet"></div></div>
-  <div id="fx"></div>
-  <div id="dbg"></div>
+  <header id="top">
+    <span class="brand">六 夜</span>
+    <span class="top-sub" id="topSub">你身上那道缝，一直没关严</span>
+  </header>
 
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <main id="view"></main>
+
+  <noscript>
+    <nav class="noscript-nav">
+      <p>你的浏览器没有开脚本。六夜仍然可以直接进：</p>
+      <a href="post/index.html">第一夜 · 邻驿</a>
+      <a href="bus/index.html">第二夜 · 末班公交</a>
+      <a href="ward/index.html">第三夜 · 夜班病房</a>
+      <a href="radio/index.html">第四夜 · 午夜电台</a>
+      <a href="lost/index.html">第五夜 · 寻人启事</a>
+      <a href="lift/index.html">第六夜 · 电梯日志</a>
+      <a href="final/index.html">第七夜 · 出生证明</a>
+    </nav>
+  </noscript>
+
+  <footer id="foot">
+    <span>零网络请求 · 无图片 · 存档在本机</span>
+    <button class="ic" id="soundBtn" type="button" aria-label="音效">♪</button>
+  </footer>
+
+  <script src="canon.js"></script>
+  <script src="hub.js"></script>
 </body>
 
 </html>

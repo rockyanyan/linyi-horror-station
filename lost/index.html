@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#efe9dd" />
+<title>寻人启事 · 城西街道第四公告栏</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="wall">
+
+  <header id="topbar">
+    <div class="masthead">
+      <h1 class="mast-title"><span>寻</span><span>人</span><span>启</span><span>事</span></h1>
+      <p class="mast-sub">城西街道办事处 · 第四公告栏 · 遗失与寻回</p>
+    </div>
+
+    <div class="bar-tools">
+      <label class="searchwrap" for="search">
+        <span class="s-ico" aria-hidden="true">查</span>
+        <input id="search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="检索姓名 / 地点 / 年份 / 编号" aria-label="检索启事" />
+        <button id="searchClear" class="s-clear" type="button" aria-label="清空检索" hidden>×</button>
+      </label>
+      <div class="btnrow">
+        <button id="btnFile" class="tbtn" type="button">登记簿</button>
+        <button id="btnAudio" class="tbtn" type="button" aria-pressed="false">音效 · 关</button>
+        <button id="btnSafe" class="tbtn" type="button" aria-pressed="false">安全模式</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="ticker" class="ticker">
+    <span id="tickerText" class="tick-l">共 22 张启事。纸张有折痕的地方，编号看不清。</span>
+    <span id="tickerRight" class="tick-r"></span>
+  </div>
+
+  <main id="stage">
+    <section id="sceneBoard" class="scene">
+      <div id="opening" class="opening">
+        <p>公告栏上有六百多张。</p>
+        <p>贴着的是二十二张。其余的在下面压着，一层压一层，<br />
+           像一本没拆过的簿子。</p>
+        <p>你从左边开始看，看到第四排中间停住。</p>
+        <p>那张照片上的小孩穿着蓝色毛衣，<br />
+           站在一辆凤凰牌自行车旁边，手扶着车把。</p>
+        <p>你家有过一辆凤凰。你也有过那样一件毛衣。</p>
+        <p class="opening-last">你没丢过。</p>
+        <p class="opening-cold">窗口里的人出来换水。你指了指那张。<br />
+           他顺着你的手看过去，说：哪张？那儿是空的。</p>
+        <div class="opening-yin">
+          <p>你是子时生的，农历七月十五。接生的护士后来调走了，档案上没写原因。</p>
+          <p>你母亲没从产房出来。你生下来没哭，是被人拍哭的。</p>
+          <p>你身上有一道缝，一直没关严。所以这一栏上贴着的、压在下面的、被揭下去的那些，
+             你都看得见 —— 它们不是二十三张，是六百多张，每一张底下还压着一张。</p>
+          <p>所以他说「那儿是空的」的时候，你没有反驳。</p>
+          <p>进任何门之前敲三下，是你的习惯。<span class="cold">刚才你在这块公告栏的木框上敲了三下。</span></p>
+          <p class="cold">公告栏里，有人回了三下。</p>
+        </div>
+      </div>
+
+      <div id="threadLayer" class="thread-layer" aria-hidden="true"></div>
+      <div id="board" class="board" aria-live="polite"></div>
+      <p id="boardEmpty" class="board-empty" hidden>
+        没有找到符合条件的启事。<br />
+        <small>试试只写一个字，或者一个年份。</small>
+      </p>
+
+      <aside id="noticeRule" class="notice-rule">
+        <h2>查 询 须 知</h2>
+        <ol>
+          <li>本栏启事不分类，不编号，按贴上去的顺序。</li>
+          <li>查询须报姓名、性别、年龄、失踪日期。四项缺一不予查询。</li>
+          <li>同一人重复报失的，后三位编号不变。</li>
+          <li>撤下的启事由本所统一处理，不退还本人。</li>
+        </ol>
+        <div id="ruleRecords" class="rule-records"></div>
+      </aside>
+    </section>
+
+    <section id="sceneSort" class="scene" hidden></section>
+    <section id="sceneEnd" class="scene" hidden></section>
+  </main>
+
+  <footer id="tray" class="tray" hidden>
+    <div class="tray-head">
+      <span class="tray-title">比对台</span>
+      <span id="trayHint" class="tray-hint">选两张以上，看编号后三位。</span>
+    </div>
+    <div id="trayChips" class="tray-chips"></div>
+    <div class="tray-foot">
+      <button id="btnCompare" class="pbtn" type="button" disabled>比对</button>
+      <button id="btnClearSel" class="pbtn ghost" type="button">清空选择</button>
+      <button id="btnToAct3" class="pbtn ghost" type="button" hidden>继续</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<!-- 开场：登记姓名 -->
+<div id="gate" class="gate">
+  <div class="gate-paper">
+    <div class="gate-stamp" aria-hidden="true">寻人</div>
+    <p class="gate-kicker">城西街道办事处 · 遗失与寻回登记处</p>
+    <h2 class="gate-h">你要找的人，叫什么？</h2>
+    <p class="gate-note">
+      写下名字，登记在册。往后每一张启事，都会先看过这一行。
+    </p>
+    <label class="gate-lbl" for="nameInput">姓名</label>
+    <input id="nameInput" class="gate-input" maxlength="12" autocomplete="off"
+           spellcheck="false" placeholder="两个字或三个字" />
+    <p id="gateErr" class="gate-err" hidden>请先写下一个名字。</p>
+    <button id="gateGo" class="gate-go" type="button">登 记</button>
+    <p class="gate-fine">本页不联网。这个名字只存在这台电脑里。</p>
+  </div>
+</div>
+
+<!-- 大图 -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-scrim" data-close="1"></div>
+  <div class="modal-paper" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button id="modalClose" class="modal-x" type="button" aria-label="关闭">×</button>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- 登记簿 -->
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-scrim" data-close="1"></div>
+  <div class="drawer-paper" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <button id="drawerClose" class="modal-x" type="button" aria-label="关闭">×</button>
+    <h2 id="drawerTitle" class="drawer-title">失踪人口受理登记簿</h2>
+    <p class="drawer-sub">城西派出所 · 1993—2023 · 摘录（第 4 册，第 112—147 页）</p>
+    <div id="drawerBody" class="drawer-body"></div>
+    <p class="drawer-fine">摘录仅供内部核对。原件在档案室，不外借。</p>
+  </div>
+</div>
+
+<!-- 调试台 -->
+<div id="console" class="console" hidden>
+  <div class="con-head">
+    <strong>调试台</strong>
+    <button id="conClose" class="con-x" type="button">×</button>
+  </div>
+  <pre id="conBody" class="con-body"></pre>
+  <div class="con-btns">
+    <button data-act="goto1" type="button">第一幕</button>
+    <button data-act="goto2" type="button">第二幕</button>
+    <button data-act="goto3" type="button">第三幕</button>
+    <button data-act="reveal" type="button">显示全部编号</button>
+    <button data-act="group" type="button">强制成组</button>
+    <button data-act="endA" type="button">结局：认领</button>
+    <button data-act="endB" type="button">结局：不认领</button>
+    <button data-act="endC" type="button">结局：贴上去</button>
+    <button data-act="endBlank" type="button">结局：站一夜</button>
+    <button data-act="endClaim19" type="button">结局：结案</button>
+    <button data-act="endRepost" type="button">结局：核销</button>
+    <button data-act="wipe" type="button">清档</button>
+  </div>
+  <p class="con-hint">Ctrl+Shift+D 开关。?c=1 直接打开。</p>
+</div>
+
+<noscript>
+  <p style="padding:24px;font-family:serif;color:#b3352c">这一页需要脚本。请允许运行脚本后再打开。</p>
+</noscript>
+
+<script src="../canon.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

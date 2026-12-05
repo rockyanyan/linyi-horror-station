@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>电梯日志 · 18F</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <div id="topbar" class="topbar">
+    <div class="brand">
+      <span class="brandMain">电梯日志</span>
+      <span class="brandSub">LIFT LOG · 十八层 写字楼 · LT-18-04</span>
+    </div>
+    <div class="tools">
+      <button id="btnSound" class="tool" type="button" aria-pressed="false">音效 关</button>
+      <button id="btnSafe" class="tool" type="button" aria-pressed="false">安全模式 关</button>
+      <button id="btnDoc" class="tool" type="button">检验记录</button>
+      <button id="btnHelp" class="tool" type="button">须知</button>
+    </div>
+  </div>
+
+  <div id="stage" class="stage">
+
+    <section id="cabin" class="cabin">
+      <canvas id="grain" class="grain" width="8" height="8"></canvas>
+
+      <div class="cabinTop">
+        <div id="display" class="display">
+          <div class="dispBezel">
+            <div class="dispGlass">
+              <svg id="dispSvg" class="dispSvg" viewBox="0 0 120 62" aria-label="楼层显示" role="img"></svg>
+              <div class="dispReflect"></div>
+            </div>
+          </div>
+          <div class="dispMeta">
+            <span id="dispMode" class="dispMode">楼层</span>
+            <span id="dispSub" class="dispSub">--</span>
+          </div>
+        </div>
+        <div class="cabinSide">
+          <div id="arrowBox" class="arrowBox">
+            <svg id="arrowSvg" viewBox="0 0 24 24" class="arrowSvg" aria-hidden="true">
+              <polygon points="12,20 3,7 21,7"></polygon>
+            </svg>
+          </div>
+          <div id="hud" class="hud">按 1–18 或 B1。</div>
+        </div>
+      </div>
+
+      <div id="doorWrap" class="doorWrap">
+        <div id="doorFrame" class="doorFrame">
+          <div class="corridor">
+            <div class="corFloor"></div>
+            <div class="corLight"></div>
+          </div>
+          <div id="mirror" class="mirror" aria-label="门内侧镜面">
+            <div class="mirrorSteel"></div>
+            <div id="ghost" class="ghost" aria-hidden="true"><span class="ghostHead"></span><span class="ghostBody"></span></div>
+            <div id="mirrorPanel" class="mirrorPanel"></div>
+            <div id="mirrorHint" class="mirrorHint">镜面 · 冷轧 钢板</div>
+          </div>
+          <div id="doorL" class="doorLeaf doorL"><span class="leafSeam"></span></div>
+          <div id="doorR" class="doorLeaf doorR"><span class="leafSeam"></span></div>
+          <div id="sceneBox" class="sceneBox">
+            <p id="sceneText" class="sceneText"></p>
+          </div>
+        </div>
+        <div class="doorLintel"><span id="lintelText">轿厢 · 门 · 关</span></div>
+      </div>
+
+      <div id="panelWrap" class="panelWrap">
+        <div class="panelHead">
+          <span>操纵盘 · 18F / B1</span>
+          <span id="panelNote" class="panelNote"></span>
+        </div>
+        <div id="panel" class="panel"></div>
+        <div class="panelFoot">
+          <button id="btnDoor" class="doorBtn" type="button"><span id="btnDoorLabel">开门</span></button>
+          <div class="plate" id="plate">
+            <span class="plateTop">限乘 13 人</span>
+            <span class="plateBot">1000 kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="printer" class="printer">
+      <div class="printerHead">
+        <div id="printLed" class="printLed"></div>
+        <span class="ptitle">日志打印机</span>
+        <span id="receiptMeta" class="pmeta">热敏 · 58mm</span>
+      </div>
+      <div id="receipt" class="receipt" tabindex="0">
+        <div id="receiptPaper" class="paper">
+          <div class="tear tearTop"></div>
+          <div id="receiptHead" class="rhead"></div>
+          <div id="receiptLines" class="rlines"></div>
+          <div id="receiptTail" class="rtail">— 纸尾 —</div>
+          <div class="tear tearBot"></div>
+        </div>
+      </div>
+      <div class="printerFoot">
+        <span class="slot"><i></i></span>
+        <span id="lineCount" class="lineCount">0 行</span>
+        <span class="pmeta">走纸 正常</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <div id="gate" class="gate">
+    <div class="gateCard">
+      <div class="gk">恒安 物业管理 · 夜间 离场 登记</div>
+      <h1 class="gt">电梯日志</h1>
+      <div class="gateRule"></div>
+      <div id="gateBody" class="gbody">
+        <p>本楼 18 层，电梯 1 台，编号 LT-18-04，额定 13 人。</p>
+        <p>22:30 后电梯只下不上。离场请走电梯，勿走楼梯间。</p>
+        <p class="gdim" id="gateStamp">登记终端 v3.1</p>
+        <p class="gdim">登记簿由一层前台保管，请用正楷填写。</p>
+        <div class="gyin">
+          <p>你抬头看了一下这部电梯的编号。</p>
+          <p>LT-18-04。你数了三遍，数字没变。</p>
+          <p>你是子时生的，农历七月十五。接生的护士后来调走了，档案上没写原因。</p>
+          <p>你母亲没从产房出来。你生下来没哭，是被人拍哭的。</p>
+          <p>你身上有一道缝，一直没关严。所以别人看不见按键上那一层指印，你看得见 ——
+            十三层的键上，有一圈很旧的、比你的手小一圈的印子。</p>
+          <p>进任何门之前敲三下，是你的习惯。<span class="gdim">刚才你在轿厢门口的钢板上敲了三下。</span></p>
+          <p class="gdim">轿厢里，有人回了三下。</p>
+        </div>
+      </div>
+      <div class="gform">
+        <label class="glabel" for="nameInput">值班员姓名</label>
+        <div class="grow">
+          <input id="nameInput" class="ginput" type="text" maxlength="10" autocomplete="off"
+                 spellcheck="false" placeholder="写 上 名 字">
+          <button id="btnEnter" class="gbtn" type="button">签 字 · 进 梯</button>
+        </div>
+      </div>
+      <div id="gateFoot" class="gfoot"></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="ovCard">
+    <div id="ovKicker" class="ovKicker">文档</div>
+    <h2 id="ovTitle" class="ovTitle">标题</h2>
+    <div id="ovBody" class="ovBody"></div>
+    <div class="ovFoot">
+      <button id="ovClose" class="ovBtn" type="button">关闭</button>
+      <span id="ovNote" class="ovNote"></span>
+    </div>
+  </div>
+</div>
+
+<div id="debug" class="debug" hidden>
+  <div class="dbgHead">
+    <span>调试台 · Ctrl+Shift+D</span>
+    <button id="dbgClose" class="dbgX" type="button">×</button>
+  </div>
+  <pre id="dbgState" class="dbgState"></pre>
+  <div id="dbgBtns" class="dbgBtns"></div>
+</div>
+
+<script src="../canon.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

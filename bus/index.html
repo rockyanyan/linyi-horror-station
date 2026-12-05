@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>末班公交</title>
+<meta name="theme-color" content="#0b1017">
+<meta name="description" content="23:47，末班环线。请按须知报数。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="bar-l">
+      <span class="route">环线</span>
+      <span class="bar-nm">末班公交</span>
+    </div>
+    <div class="bar-r">
+      <button id="audioBtn" class="ic" type="button" aria-label="音效开关">♪</button>
+      <button id="safeBtn" class="ic" type="button" aria-label="安全模式">◍</button>
+    </div>
+  </header>
+  <main id="screen"></main>
+  <footer id="foot"></footer>
+</div>
+<div id="modal" hidden><div id="modalBody"></div></div>
+<div id="fx"></div>
+<script src="../canon.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

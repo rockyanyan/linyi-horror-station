@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午夜电台 · 长夜守夜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <span class="brand-name">长夜守夜</span>
+      <span class="brand-time">00:00–03:00</span>
+    </div>
+    <div class="top-btns">
+      <span id="act-pill" class="act-pill">一</span>
+      <button id="btn-sound" class="btn tiny" type="button" aria-pressed="false">音效 关</button>
+      <button id="btn-safe" class="btn tiny" type="button" aria-pressed="false">安全模式 关</button>
+      <button id="btn-archive" class="btn tiny" type="button">档案</button>
+    </div>
+  </header>
+
+  <!-- ============ 收音机本体（三幕共用） ============ -->
+  <section id="radio" class="radio" aria-label="收音机">
+
+    <div class="freq-wrap">
+      <div class="freq-side">
+        <span class="freq-unit">MHz</span>
+        <span id="freq-band" class="freq-band">FM</span>
+      </div>
+      <div id="freq-big" class="freq-big" aria-live="off">87.5</div>
+      <div class="freq-meta">
+        <div id="freq-sub" class="freq-sub">未锁定</div>
+        <div id="sig-read" class="sig-read">信号 0%</div>
+      </div>
+    </div>
+
+    <div class="meters">
+      <div class="meter-box">
+        <canvas id="vu" class="vu" width="300" height="112" aria-hidden="true"></canvas>
+        <div class="meter-cap">VU</div>
+      </div>
+      <div class="meter-box wide">
+        <canvas id="wf" class="wf" width="620" height="112" aria-hidden="true"></canvas>
+        <div class="meter-cap">频谱 · 87.5 – 108.0</div>
+      </div>
+    </div>
+
+    <div class="band-strip">
+      <canvas id="band" class="band" width="620" height="46" aria-label="全波段"></canvas>
+    </div>
+
+    <div class="ruler-wrap">
+      <canvas id="ruler-canvas" class="ruler" width="620" height="92"
+              role="slider" tabindex="0" aria-label="调谐频率"
+              aria-valuemin="87.5" aria-valuemax="108" aria-valuenow="87.5"></canvas>
+      <div id="needle" class="needle" aria-hidden="true"></div>
+    </div>
+
+    <div class="dial-controls">
+      <button id="btn-down" class="btn" type="button">◀ 0.1</button>
+      <button id="btn-scan" class="btn" type="button">自动搜台</button>
+      <button id="btn-up" class="btn" type="button">0.1 ▶</button>
+    </div>
+
+    <div id="noise-read" class="noise-read">底噪 −12.0 dB</div>
+
+    <div class="program">
+      <div class="program-head">
+        <span id="prog-status" class="prog-status">等待载波</span>
+        <span id="prog-note" class="prog-note"></span>
+        <button id="btn-skip" class="btn tiny" type="button" disabled>跳过</button>
+      </div>
+      <div id="prog-text" class="prog-text"></div>
+      <div id="prog-foot" class="prog-foot"></div>
+    </div>
+  </section>
+
+  <!-- ============ 第一幕 ============ -->
+  <section id="act1" class="act">
+    <div class="act-head">
+      <h1 class="act-title">一 · 调谐</h1>
+      <p class="act-note" id="act1-note">
+        刻度盘可以拖。找一找今晚还有没有台。
+      </p>
+    </div>
+    <h2 class="sec-title">台里的东西 <span class="sec-hint" id="info-count">0 / 15</span></h2>
+    <div id="info-grid" class="info-grid"></div>
+  </section>
+
+  <!-- ============ 第二幕 ============ -->
+  <section id="act2" class="act" hidden>
+    <div class="act-head">
+      <h1 class="act-title">二 · 比对</h1>
+      <p class="act-note" id="act2-note">
+        节目带在循环，每 <b>12 秒</b>重播一次。每一次重播，稿子里有一处不一样。
+        录下来，两盘并排看。
+      </p>
+    </div>
+
+    <div class="loop-bar">
+      <span id="loop-clock" class="loop-clock">下一轮 00:12</span>
+      <div class="loop-track"><div id="loop-fill" class="loop-fill"></div></div>
+      <span id="loop-count" class="loop-count">第 1 轮</span>
+    </div>
+
+    <h2 class="sec-title">磁带架 <span class="sec-hint">最多 3 盘</span></h2>
+    <div id="tape-slots" class="tape-slots"></div>
+    <div class="tape-actions">
+      <button id="btn-record" class="btn" type="button">● 录制这一轮</button>
+      <button id="btn-open-cmp" class="btn" type="button">并排比对</button>
+      <span id="tape-msg" class="tape-msg"></span>
+    </div>
+
+    <div id="cmp" class="cmp" hidden>
+      <div class="cmp-head">
+        <h2 class="sec-title">两盘带子</h2>
+        <span class="sec-hint">点一行，标「这里不同」</span>
+      </div>
+      <div id="cmp-pick" class="cmp-pick"></div>
+      <div class="cmp-cols">
+        <div class="cmp-col">
+          <div id="cmp-head-l" class="cmp-col-head">左</div>
+          <div id="cmp-l" class="cmp-lines"></div>
+        </div>
+        <div class="cmp-col">
+          <div id="cmp-head-r" class="cmp-col-head">右</div>
+          <div id="cmp-r" class="cmp-lines"></div>
+        </div>
+      </div>
+      <div class="cmp-foot">
+        <span id="cmp-progress" class="cmp-progress">已标记 0 / 3</span>
+        <span id="cmp-msg" class="cmp-msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第三幕 ============ -->
+  <section id="act3" class="act" hidden>
+    <div class="act-head">
+      <h1 class="act-title">三 · 拨入</h1>
+      <p class="act-note" id="act3-note">听筒里有人先说话了。</p>
+    </div>
+    <div class="phone">
+      <div class="phone-head">
+        <span class="phone-num">内线 7</span>
+        <span id="call-state" class="call-state">接通</span>
+      </div>
+      <div id="call-log" class="call-log"></div>
+      <div id="call-input" class="call-input"></div>
+      <div id="call-actions" class="call-actions"></div>
+    </div>
+  </section>
+
+  <!-- ============ 结局 ============ -->
+  <section id="end" class="act end" hidden>
+    <div class="end-head">
+      <span id="end-kicker" class="end-kicker">节目结束</span>
+      <h1 id="end-title" class="end-title">—</h1>
+    </div>
+    <div id="end-text" class="end-text"></div>
+    <div id="end-stats" class="end-stats"></div>
+    <div class="end-actions">
+      <button id="btn-restart" class="btn" type="button">重新打开收音机</button>
+      <button id="btn-archive2" class="btn" type="button">看档案</button>
+    </div>
+  </section>
+
+  <div id="log" class="ticker" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span>本台不设广告。</span>
+    <span id="foot-env"></span>
+  </footer>
+</div>
+
+<!-- 序：只弹一次 -->
+<div id="pro" class="pro" hidden>
+  <div class="pro-card" role="dialog" aria-modal="true" aria-labelledby="pro-t">
+    <div class="pro-head">
+      <h2 id="pro-t" class="pro-t">第四夜 · 03:30</h2>
+      <span class="pro-sub">长夜守夜 · 调频 99.7</span>
+    </div>
+    <div id="pro-b" class="pro-b"></div>
+    <div class="pro-foot">
+      <button id="pro-go" class="btn primary" type="button">拧 开</button>
+    </div>
+  </div>
+</div>
+
+<!-- 文档面板 -->
+<div id="doc-panel" class="doc-panel" hidden>
+  <div class="doc-card" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+    <div class="doc-head">
+      <h2 id="doc-title" class="doc-title">文档</h2>
+      <button id="doc-close" class="btn tiny" type="button">合上</button>
+    </div>
+    <div id="doc-body" class="doc-body"></div>
+  </div>
+</div>
+
+<!-- 调试台 -->
+<div id="debug" class="debug" hidden>
+  <div class="debug-head">
+    <span>调试台</span>
+    <button id="debug-close" class="btn tiny" type="button">关</button>
+  </div>
+  <pre id="debug-out" class="debug-out"></pre>
+  <div class="debug-btns">
+    <button class="btn tiny" id="dbg-act1" type="button">跳 一</button>
+    <button class="btn tiny" id="dbg-act2" type="button">跳 二</button>
+    <button class="btn tiny" id="dbg-act3" type="button">跳 三</button>
+    <button class="btn tiny" id="dbg-miss" type="button">模拟漏字</button>
+    <button class="btn tiny" id="dbg-tape" type="button">补一盘带</button>
+    <button class="btn tiny" id="dbg-end1" type="button">结局·关掉</button>
+    <button class="btn tiny" id="dbg-end2" type="button">结局·上节目</button>
+    <button class="btn tiny" id="dbg-end3" type="button">结局·107.9</button>
+    <button class="btn tiny" id="dbg-end4" type="button">结局·挂断</button>
+    <button class="btn tiny" id="dbg-end5" type="button">结局·啸叫</button>
+    <button class="btn tiny" id="dbg-end6" type="button">结局·天亮</button>
+    <button class="btn tiny" id="dbg-clear" type="button">清档</button>
+  </div>
+</div>
+
+<script src="../canon.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

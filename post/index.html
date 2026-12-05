@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="description" content="邻驿 · 智慧社区驿站。您有一个滞留四百零四天的包裹。">
+  <title>邻驿 · XY-404</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="bar">
+      <div class="bar-l">
+        <span class="mark">邻驿</span>
+        <span class="bar-sub">NEIGHBOR POST · 西环路 404 号 · XY-404</span>
+      </div>
+      <div class="bar-r">
+        <span class="clock" id="clock">20:10</span>
+        <button class="tool" id="btnDoc" type="button">滞留簿</button>
+        <button class="tool" id="btnHelp" type="button">须知</button>
+        <button class="ic" id="audioBtn" type="button" aria-label="音效开关" aria-pressed="false">♪</button>
+        <button class="ic" id="safeBtn" type="button" aria-label="安全模式" aria-pressed="false">◍</button>
+      </div>
+    </header>
+
+    <main id="stage">
+
+      <section class="scene" id="scene">
+        <div class="sceneHead">
+          <span class="actK" id="actK">第一幕</span>
+          <span class="actT" id="actT">门口</span>
+          <span class="actTime" id="actTime">20:10</span>
+        </div>
+        <p class="sceneText" id="sceneText"></p>
+        <div class="lockerWrap" id="lockerWrap">
+          <div class="lockerTop">
+            <span class="lt">自提柜 · 30 格</span>
+            <span class="lt2" id="lockerNote">柜门朝里</span>
+          </div>
+          <div class="locker" id="locker"></div>
+          <div class="lockerFoot">
+            <span id="lockerLed">电源 正常</span>
+            <span>XY-404 · 夜间模式</span>
+          </div>
+        </div>
+        <div class="view" id="view"></div>
+      </section>
+
+      <aside class="side">
+        <div class="term" id="term">
+          <div class="termHead">
+            <span class="tdot"></span>
+            <span class="ttitle">自助终端</span>
+            <span class="tmeta" id="termMeta">待机</span>
+          </div>
+          <div class="termGlass">
+            <div class="crack"></div>
+            <div class="termBody" id="termBody"></div>
+          </div>
+          <div class="termFoot">
+            <span class="keypad" id="keypad"></span>
+          </div>
+        </div>
+
+        <div class="slipBox">
+          <div class="slipHead">
+            <span class="sl">面单打印机</span>
+            <span class="sm" id="slipMeta">热敏 · 58mm</span>
+          </div>
+          <div class="slip" id="slipPaper">
+            <div class="tear"></div>
+            <div class="slipBody" id="slip"></div>
+            <div class="tear tearB"></div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <footer class="foot" id="foot"></footer>
+
+  </div>
+
+  <div id="modal" hidden><div class="modalCard" id="modalBody"></div></div>
+  <div id="fx"></div>
+  <div id="dbg" hidden>
+    <div class="dbgH"><span>调试台 · Ctrl+Shift+D</span><button id="dbgX" type="button">×</button></div>
+    <pre id="dbgS"></pre>
+    <div class="dbgB" id="dbgB"></div>
+  </div>
+
+  <script src="../canon.js"></script>
+  <script src="illus.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>

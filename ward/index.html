@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜班病房 · WARD-4F</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="term">
+
+  <header id="hdr">
+    <div class="h-left">
+      <span class="h-dot" aria-hidden="true"></span>
+      <span class="h-name">住院部四楼 · 护理站终端</span>
+      <span class="h-act" id="actname">一 · 记录</span>
+    </div>
+    <div class="h-right">
+      <span class="h-lab">距下次查房</span>
+      <span id="cd" class="cd">--:--</span>
+    </div>
+  </header>
+
+  <div id="toolbar">
+    <button class="tbtn" id="safe" type="button" aria-pressed="false">安全模式</button>
+    <button class="tbtn" id="snd" type="button" aria-pressed="false">音效 关</button>
+    <button class="tbtn" id="dbgbtn" type="button">调试台</button>
+    <span class="t-spacer"></span>
+    <span class="t-note" id="tnote">v3.00 · 本机</span>
+  </div>
+
+  <section id="monitor" aria-label="床旁监护仪">
+    <div class="mon-h" id="monhead">
+      <span class="mon-t">01 床</span>
+      <span class="mon-live">实时</span>
+    </div>
+    <canvas id="ecg" width="640" height="132"></canvas>
+    <div class="mon-v" id="vitals"></div>
+  </section>
+
+  <main id="app"></main>
+
+  <footer id="ftr">
+    <span>WARD-4F</span>
+    <span class="dim">查房间隔 90 秒 · 本终端不保存纸质件</span>
+  </footer>
+
+</div>
+
+<div id="dbg" class="dbg off"></div>
+
+<script src="../canon.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

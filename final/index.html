@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a080c">
+  <meta name="description" content="第七夜 · 出生证明。出生那一栏空着，死亡那一栏已经填好了。">
+  <title>第七夜 · 出生证明</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lv0">
+  <div id="app">
+    <header id="top">
+      <div class="top-l">
+        <span class="brand">第七夜</span>
+        <span class="top-sub" id="topSub">一个没有日期的夜里</span>
+      </div>
+      <div class="top-r">
+        <span class="clock" id="clock">——:——</span>
+        <button class="ic" id="audioBtn" type="button" aria-label="音效开关">♪</button>
+        <button class="ic" id="safeBtn" type="button" aria-label="安全模式">◍</button>
+      </div>
+    </header>
+
+    <main id="view"></main>
+
+    <footer id="foot"></footer>
+  </div>
+
+  <div id="mask"><div id="sheet"></div></div>
+  <div id="fx"></div>
+  <div id="dbg"></div>
+
+  <script src="../canon.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>
